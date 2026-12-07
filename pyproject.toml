@@ -1,7 +1,7 @@
 [project]
 name = "image-binarization"
 version = "0.1.0"
-description = "Add your description here"
+description = "DIBCO Image Binarization Homework"
 readme = "README.md"
 authors = [
     { name = "Semih Guner", email = "semih.guner.2002@gmail.com" }
