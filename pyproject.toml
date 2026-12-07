@@ -1,0 +1,37 @@
+[project]
+name = "image-binarization"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Semih Guner", email = "semih.guner.2002@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "opencv-python>=5.1.0.95",
+]
+
+[project.scripts]
+image-binarization = "image_binarization:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dataset = [
+    "openpyxl>=3.1",
+    "pillow>=10",
+    "py7zr>=0.22",
+    "unrar2-cffi>=0.5",
+]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+default-groups = ["dev", "dataset"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
