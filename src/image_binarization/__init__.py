@@ -1,8 +1,8 @@
 import cv2 as cv
 
 from image_binarization.base_defs import *
-from image_binarization.noise_clearing import apply_weighed_median_filter
-from image_binarization.thresholding_functions import get_otsu_threshold
+from image_binarization.processing.noise_clearing import apply_weighed_median_filter
+from image_binarization.processing.thresholding import get_otsu_threshold
 
 
 def main() -> None:
@@ -18,7 +18,7 @@ def main() -> None:
         _img = cv.imread(img, cv.IMREAD_GRAYSCALE)
         if _img is None:
             raise ValueError("Could not load the image.")
-        threshold, binary = get_otsu_threshold(
+        _threshold, binary = get_otsu_threshold(
             apply_weighed_median_filter(_img))
         cv.imwrite(str(PROCESS_OUT_DIR / f"{img.stem}.png"), binary)
 
