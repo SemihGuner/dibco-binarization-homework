@@ -456,7 +456,10 @@ def load_fps_weights(image_id: int) -> tuple[NDArray[np.float64], NDArray[np.flo
 def load_skeleton(image_id: int) -> Mask:
     """Official H-DIBCO 2010 skeleton GT (images 11-20), for pseudo_f_measure_2010."""
     path = WEIGHTS_DIR / f"{image_id}_skel.png"
+    # Checked first: cv.imread prints a warning for a missing file.
+    if not path.is_file():
+        raise FileNotFoundError(f"No skeleton GT at {path}.")
     img = cv.imread(str(path), cv.IMREAD_GRAYSCALE)
     if img is None:
-        raise FileNotFoundError(f"No skeleton GT at {path}.")
+        raise ValueError(f"Could not read the skeleton GT at {path}.")
     return to_text_mask(img)
